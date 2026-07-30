@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build / output
+dist/
+build/
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime / local data
+backend/data/
+*.sqlite
+*.db
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Vite
+frontend/dist/
+
+# Optional local tooling caches
+.cache/
+.temp/
+.tmp/
+
+# Third-party Piston CLI clone (use Docker + upstream docs instead)
+.piston-cli/

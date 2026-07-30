@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #212121;
+  color: #ececec;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar styling (webkit) ──────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4a;
+}
+
+/* ── Prose (markdown) overrides ──────────────────────────── */
+.prose pre {
+  background-color: #1a1a1a !important;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.prose code:not(pre code) {
+  background-color: #2f2f2f;
+  color: #e2c88a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.prose p {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose ul, .prose ol {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+/* ── Typing cursor animation ─────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.typing-cursor::after {
+  content: "▋";
+  display: inline-block;
+  animation: blink 0.9s step-end infinite;
+  color: #10a37f;
+  margin-left: 1px;
+}
+
+/* ── Fade-in for messages ────────────────────────────────── */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-enter {
+  animation: fadeSlideIn 0.2s ease-out forwards;
+}
+
+/* ── Textarea auto-resize reset ──────────────────────────── */
+textarea {
+  resize: none;
+  overflow-y: hidden;
+}
